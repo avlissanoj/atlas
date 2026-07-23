@@ -36,7 +36,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         request,
       });
 
-    const header: HeaderData = { title: "Reminders" };
+    const header: HeaderData = { title: "Lembretes" };
     const modelName = {
       singular: "reminder",
       plural: "reminders",
@@ -50,9 +50,9 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       page,
       perPage,
       totalPages,
-      searchFieldLabel: "Search reminders",
+      searchFieldLabel: "Pesquisar lembretes",
       searchFieldTooltip: {
-        title: "Search reminders",
+        title: "Pesquisar lembretes",
         text: "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms.",
       },
       search,

@@ -127,7 +127,7 @@ export type AssetWithBooking = Asset & {
    * Units already dispositioned on this booking via check-in activity —
    * sum of `RETURN + CONSUME + LOSS + DAMAGE` ConsumptionLog rows for
    * this (booking, asset) pair. Used by the booking overview to render
-   * the "Partially checked in" status and the `remaining / booked` qty
+   * the "Parcialmente devolvido" status and the `remaining / booked` qty
    * progress indicator. 0 when no check-in activity has happened yet.
    * Only meaningful for QUANTITY_TRACKED assets.
    */
@@ -236,7 +236,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
      * Kits MUST be in the formula — qty-tracked-in-kit assets are
      * selectable in the picker for their free pool, so the picker's
      * MAX has to subtract the slices committed to any kit. Matches the
-     * asset-overview "Available" formula in `quantity-overview-card.tsx`
+     * asset-overview "Disponível" formula in `quantity-overview-card.tsx`
      * so the two surfaces agree.
      */
     const qtyAssetIds = assets
@@ -341,7 +341,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (cantManageAssetsAsBaseOrSelfService || isNotAllowedStatus) {
       throw new ShelfError({
         cause: null,
-        label: "Booking",
+        label: "Reserva",
         message: isNotAllowedStatus
           ? "Changing of assets is not allowed for current status of booking."
           : isSelfServiceOrBase
@@ -390,7 +390,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         title: `Add assets for '${booking?.name}'`,
         subHeading: "Fill up the booking with the assets of your choice",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Pesquisar equipamentos",
       searchFieldTooltip: {
         title: "Search your asset database",
         text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
@@ -500,7 +500,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           throw new ShelfError({
             cause: null,
             status: 400,
-            label: "Booking",
+            label: "Reserva",
             message:
               "Invalid quantities payload — each quantity must be a positive integer.",
             additionalData: { issues: result.error.issues },
@@ -513,7 +513,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
         throw new ShelfError({
           cause,
           status: 400,
-          label: "Booking",
+          label: "Reserva",
           message: "Invalid quantities JSON — could not parse.",
           shouldBeCaptured: false,
         });
@@ -597,7 +597,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          label: "Booking",
+          label: "Reserva",
           message:
             "Booking not found. Are you sure it exists in the current workspace.",
         });
@@ -617,7 +617,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     if (cantManageAssetsAsBase || notAllowedStatus.includes(booking.status)) {
       throw new ShelfError({
         cause: null,
-        label: "Booking",
+        label: "Reserva",
         message: isSelfServiceOrBase
           ? "You are unable to manage assets at this point because the booking is already reserved. Cancel this booking and create another one if you need to make changes."
           : "Changing of assets is not allowed for current status of booking.",
@@ -659,7 +659,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     ) {
       throw new ShelfError({
         cause: null,
-        label: "Booking",
+        label: "Reserva",
         title: "Not allowed. Assets already checked out",
         message: `The following assets are already checked out and cannot be added to the booking: ${checkedOutAssets
           .map((asset) => asset.title)
@@ -844,7 +844,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
           throw new ShelfError({
             cause: null,
             status: 400,
-            label: "Booking",
+            label: "Reserva",
             message: `Cannot reduce booked quantity for "${title}" below ${logged} — ${logged} unit${
               logged === 1 ? " has" : "s have"
             } already been dispositioned on this booking.`,

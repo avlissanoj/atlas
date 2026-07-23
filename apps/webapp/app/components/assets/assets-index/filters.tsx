@@ -23,7 +23,7 @@ import { SavedFilterPresetsControls } from "./saved-filter-presets";
 import { AvailabilityViewToggle } from "./view-toggle";
 
 export const ASSET_SORTING_OPTIONS = {
-  title: "Name",
+  title: "Nome",
   createdAt: "Date created",
   updatedAt: "Date updated",
 } as const;
@@ -98,7 +98,7 @@ export function AssetIndexFilters({
               countKey="totalCategories"
               withoutValueItem={{
                 id: "uncategorized",
-                name: "Uncategorized",
+                name: "Sem categoria",
               }}
             />
             <DynamicDropdown
@@ -157,7 +157,7 @@ export function AssetIndexFilters({
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
                 label="Filter by custodian"
-                placeholder="Search team members"
+                placeholder="Pesquisar membros da equipe"
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 withoutValueItem={{

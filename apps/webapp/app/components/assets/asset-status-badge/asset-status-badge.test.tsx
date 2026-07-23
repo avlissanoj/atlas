@@ -7,7 +7,7 @@
  *
  *  - When the caller opts out via `suppressQtyAware`, the global
  *    qty-aware breakdown (custody/other-booking inference into
- *    "Partial custody" / "Partially checked out" relabels) is bypassed
+ *    "Partial custody" / "Parcialmente emprestado" relabels) is bypassed
  *    for QUANTITY_TRACKED assets — the caller-supplied `status` wins.
  *  - Booking-context pseudo-statuses (e.g. `PARTIALLY_CHECKED_OUT_QTY`)
  *    still render with their dedicated label + color in the suppressed
@@ -16,7 +16,7 @@
  *    treatment regardless of which branch renders it.
  *  - When `suppressQtyAware` is left at its default (`false`), the
  *    existing qty-aware branch is preserved for QT assets (hover-card +
- *    "Partial custody"/"Partially checked out" relabels).
+ *    "Partial custody"/"Parcialmente emprestado" relabels).
  *  - When `suppressQtyAware` is set, the lazy
  *    `/api/assets/:id/quantity-breakdown` fetch is skipped — booking
  *    rows render 50+ rows at a time and must not fan out per-row HTTP
@@ -96,7 +96,7 @@ function makeQtAssetWithCustodyElsewhere(): QuantityAwareAsset {
 
 describe("AssetStatusBadge", () => {
   describe("suppressQtyAware (booking-row escape hatch)", () => {
-    it("renders 'Available' for an AVAILABLE QT row even when global custody would infer 'Partial custody'", () => {
+    it("renders 'Disponível' for an AVAILABLE QT row even when global custody would infer 'Partial custody'", () => {
       // Case (a): the booking-row use case. The caller knows this row
       // is AVAILABLE for THIS booking; the global custody slice on the
       // pooled asset must not bleed in as "Partial custody".
@@ -110,17 +110,17 @@ describe("AssetStatusBadge", () => {
         />
       );
 
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("Disponível")).toBeInTheDocument();
       expect(screen.queryByText(/partial custody/i)).not.toBeInTheDocument();
       expect(
         screen.queryByText(/partially checked out/i)
       ).not.toBeInTheDocument();
     });
 
-    it("renders the violet 'Partially checked out' pseudo-status for PARTIALLY_CHECKED_OUT_QTY", () => {
+    it("renders the violet 'Parcialmente emprestado' pseudo-status for PARTIALLY_CHECKED_OUT_QTY", () => {
       // Case (b): caller-supplied pseudo-status wins. The dedicated
       // `userFriendlyAssetStatus` mapping converts the pseudo-status
-      // into the user-facing "Partially checked out" label with the
+      // into the user-facing "Parcialmente emprestado" label with the
       // violet color treatment — and this must survive
       // `suppressQtyAware` because the pseudo-status itself encodes
       // the row's authoritative booking-context state.
@@ -134,7 +134,7 @@ describe("AssetStatusBadge", () => {
         />
       );
 
-      expect(screen.getByText("Partially checked out")).toBeInTheDocument();
+      expect(screen.getByText("Parcialmente emprestado")).toBeInTheDocument();
     });
 
     it("preserves the qty-aware hover-card branch when suppressQtyAware is left at its default (false)", () => {
@@ -153,7 +153,7 @@ describe("AssetStatusBadge", () => {
       );
 
       expect(screen.getByText("Partial custody")).toBeInTheDocument();
-      expect(screen.queryByText("Available")).not.toBeInTheDocument();
+      expect(screen.queryByText("Disponível")).not.toBeInTheDocument();
     });
 
     it("does not enable the lazy /quantity-breakdown fetch when suppressQtyAware is set on a QT asset", () => {
@@ -211,7 +211,7 @@ describe("AssetStatusBadge", () => {
           asset={individualAsset}
         />
       );
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("Disponível")).toBeInTheDocument();
 
       // Flip the flag — output must stay identical.
       rerender(
@@ -223,7 +223,7 @@ describe("AssetStatusBadge", () => {
           asset={individualAsset}
         />
       );
-      expect(screen.getByText("Available")).toBeInTheDocument();
+      expect(screen.getByText("Disponível")).toBeInTheDocument();
     });
   });
 });

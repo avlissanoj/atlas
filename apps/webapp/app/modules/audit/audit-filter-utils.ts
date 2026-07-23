@@ -67,15 +67,15 @@ export function getAuditFilterMetadata(
   return FILTER_METADATA[normalizedFilter] || FILTER_METADATA.ALL;
 }
 
-export type AuditStatusLabel = "Expected" | "Found" | "Missing" | "Unexpected";
+export type AuditStatusLabel = "Esperado" | "Encontrado" | "Ausente" | "Inesperado";
 
 /**
  * Determine the audit status label for an asset based on its audit data.
  * Used to display status badges in the "ALL" filter view.
  *
  * The label changes based on audit completion state:
- * - Active/Pending audit: Expected assets show "Expected" or "Found"
- * - Completed audit: Expected assets that weren't scanned show "Missing" instead of "Expected"
+ * - Active/Pending audit: Expected assets show "Esperado" or "Encontrado"
+ * - Completed audit: Expected assets that weren't scanned show "Ausente" instead of "Esperado"
  *
  * @param auditData - The asset's audit status data
  * @param isAuditCompleted - Whether the audit has been completed (default: false)
@@ -84,30 +84,30 @@ export function getAuditStatusLabel(
   auditData: { expected: boolean; auditStatus: AuditAssetStatus } | null,
   isAuditCompleted: boolean = false
 ): AuditStatusLabel {
-  if (!auditData) return isAuditCompleted ? "Missing" : "Expected";
+  if (!auditData) return isAuditCompleted ? "Ausente" : "Esperado";
 
   // Found: Expected asset that was scanned
   if (auditData.expected && auditData.auditStatus === "FOUND") {
-    return "Found";
+    return "Encontrado";
   }
 
   // Missing: Expected asset that wasn't scanned (always shows as Missing)
   if (auditData.expected && auditData.auditStatus === "MISSING") {
-    return "Missing";
+    return "Ausente";
   }
 
   // Unexpected: Asset that was scanned but not expected
   if (!auditData.expected && auditData.auditStatus === "UNEXPECTED") {
-    return "Unexpected";
+    return "Inesperado";
   }
 
   // Expected assets with PENDING status:
-  // - On completed audit: Show as "Missing" (they weren't scanned)
-  // - On active/pending audit: Show as "Expected" (still waiting to be scanned)
+  // - On completed audit: Show as "Ausente" (they weren't scanned)
+  // - On active/pending audit: Show as "Esperado" (still waiting to be scanned)
   if (auditData.expected && auditData.auditStatus === "PENDING") {
-    return isAuditCompleted ? "Missing" : "Expected";
+    return isAuditCompleted ? "Ausente" : "Esperado";
   }
 
   // Default fallback
-  return isAuditCompleted ? "Missing" : "Expected";
+  return isAuditCompleted ? "Ausente" : "Esperado";
 }

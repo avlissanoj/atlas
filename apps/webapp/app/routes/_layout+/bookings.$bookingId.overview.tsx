@@ -256,7 +256,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         cause: null,
         message: "You are not authorized to view this booking",
         status: 403,
-        label: "Booking",
+        label: "Reserva",
         shouldBeCaptured: false,
       });
     }
@@ -598,7 +598,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
      * Sum already-dispositioned units per qty-tracked asset for this
      * booking (RETURN + CONSUME + LOSS + DAMAGE ConsumptionLog rows).
      * Attached per-row to each enriched view item below so the row UI can:
-     *   - show "Partially checked in" when `dispositioned > 0 && remaining > 0`
+     *   - show "Parcialmente devolvido" when `dispositioned > 0 && remaining > 0`
      *   - render `remaining / booked` in the Qty column for partials
      *   - show the fully-reconciled state once `dispositioned == booked`
      *
@@ -1395,7 +1395,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             message:
               "You are not authorized to delete this booking. BASE users can only delete draft bookings.",
             status: 403,
-            label: "Booking",
+            label: "Reserva",
           });
         }
       }
@@ -1638,7 +1638,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             message:
               "Explicit check-in is required in this organization. Please use the explicit check-in scanner.",
             status: 403,
-            label: "Booking",
+            label: "Reserva",
             shouldBeCaptured: false,
           });
         }
@@ -1652,7 +1652,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             message:
               "Explicit check-in is required in this organization. Please use the explicit check-in scanner.",
             status: 403,
-            label: "Booking",
+            label: "Reserva",
             shouldBeCaptured: false,
           });
         }
@@ -1958,7 +1958,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
             cause: null,
             message:
               "You do not have permission to manage notification recipients.",
-            label: "Booking",
+            label: "Reserva",
             shouldBeCaptured: false,
             status: 403,
           });

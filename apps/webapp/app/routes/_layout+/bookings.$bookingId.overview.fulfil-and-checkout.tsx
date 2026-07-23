@@ -156,7 +156,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         cause: null,
         message:
           "You are not allowed to add assets for this booking at the moment.",
-        label: "Booking",
+        label: "Reserva",
         shouldBeCaptured: false,
       });
     }
@@ -299,7 +299,7 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Checked out",
+      title: "Emprestado",
       message: "Your booking has been checked out successfully",
       icon: { name: "success", variant: "success" },
       senderId: authSession.userId,
@@ -383,7 +383,7 @@ export default function FulfilAndCheckoutForBooking() {
         <CodeScanner
           isLoading={isLoading}
           onCodeDetectionSuccess={handleCodeDetectionSuccess}
-          backButtonText="Booking"
+          backButtonText="Reserva"
           allowNonShelfCodes
           paused={false}
           setPaused={() => {}}
